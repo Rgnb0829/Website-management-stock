@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAYURAN SAYA - Kelola Stok</title>
+    <!-- Memuat font Inter dari Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <!-- Memuat Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Navbar (konsisten dengan halaman dashboard) -->
+    <nav class="bg-white shadow-md p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-green-700">SAYURAN SAYA</h1>
+            <div class="flex items-center space-x-4">
+                <a href="#Dashboard.html" class="text-gray-600 hover:text-green-800">Dashboard</a>
+                <a href="#Stok.html" class="text-green-600 font-medium hover:text-green-800">Kelola Stok</a>
+                <a href="#Laporan.html" class="text-gray-600 hover:text-green-800">Laporan</a>
+                <a href="#" class="text-red-500 hover:text-red-700">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow p-8">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-semibold text-gray-800 mb-6">Kelola Stok Sayuran</h2>
+            
+            <!-- Tombol untuk menambah stok baru -->
+            <div class="flex justify-end mb-6">
+                <button id="add-new-stock-btn" class="bg-green-500 text-white py-2 px-4 rounded-full font-semibold shadow-md hover:bg-green-600 transition-colors">
+                    + Tambah Stok Baru
+                </button>
+            </div>
+
+            <!-- Tabel Daftar Stok -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Sayuran</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah Stok (Kg)</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Harga Beli/Kg</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Data contoh untuk demonstrasi -->
+                            <tr data-id="1">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Bawang Merah</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">200</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 12.000</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-indigo-600 hover:text-indigo-900 mr-4 edit-btn">Edit</button>
+                                    <button class="text-red-600 hover:text-red-900 delete-btn">Hapus</button>
+                                </td>
+                            </tr>
+                            <tr data-id="2">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Sawi Hijau</td>
+                                <td class="px-6 py-4 whitespace-now-2p text-sm text-gray-500">150</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 5.000</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-indigo-600 hover:text-indigo-900 mr-4 edit-btn">Edit</button>
+                                    <button class="text-red-600 hover:text-red-900 delete-btn">Hapus</button>
+                                </td>
+                            </tr>
+                            <tr data-id="3">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Tomat Merah</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">350</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 8.000</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-indigo-600 hover:text-indigo-900 mr-4 edit-btn">Edit</button>
+                                    <button class="text-red-600 hover:text-red-900 delete-btn">Hapus</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal untuk Edit Stok -->
+    <div id="edit-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-lg">
+            <h3 class="text-xl font-semibold mb-4">Edit Stok Sayuran</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-item-id">
+                <div class="mb-4">
+                    <label for="edit-name" class="block text-gray-700 font-bold mb-2">Nama Sayuran</label>
+                    <input type="text" id="edit-name" class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                </div>
+                <div class="mb-4">
+                    <label for="edit-quantity" class="block text-gray-700 font-bold mb-2">Jumlah Stok (Kg)</label>
+                    <input type="number" id="edit-quantity" class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                </div>
+                <div class="mb-6">
+                    <label for="edit-price" class="block text-gray-700 font-bold mb-2">Harga Beli/Kg (Rp)</label>
+                    <input type="number" id="edit-price" class="shadow appearance-none border rounded-xl w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" id="cancel-edit-btn" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-full mr-2 hover:bg-gray-400 transition-colors">Batal</button>
+                    <button type="submit" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-full hover:bg-indigo-700 transition-colors">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Alert Message Box -->
+    <div id="message-box" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-sm text-center">
+            <p id="message-text" class="text-lg text-gray-800 mb-4"></p>
+            <button id="close-message-btn" class="bg-green-500 text-white font-bold py-2 px-4 rounded-full hover:bg-green-600 transition-colors">OK</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 p-4 text-center text-gray-500 text-sm">
+        <p>Proyek Ujian Remidi UI/UX &copy; 2024</p>
+    </footer>
+
+    <script>
+        // Mendapatkan elemen-elemen DOM yang dibutuhkan
+        const editModal = document.getElementById('edit-modal');
+        const editForm = document.getElementById('edit-form');
+        const editItemId = document.getElementById('edit-item-id');
+        const editName = document.getElementById('edit-name');
+        const editQuantity = document.getElementById('edit-quantity');
+        const editPrice = document.getElementById('edit-price');
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        const messageBox = document.getElementById('message-box');
+        const messageText = document.getElementById('message-text');
+        const closeMessageBtn = document.getElementById('close-message-btn');
+
+        // Fungsi untuk menampilkan pesan kustom
+        function showMessageBox(message) {
+            messageText.textContent = message;
+            messageBox.classList.remove('hidden');
+        }
+
+        // Menambahkan event listener pada tombol "Edit" di setiap baris tabel
+        document.querySelectorAll('.edit-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                // Mendapatkan baris (row) dari tombol yang diklik
+                const row = e.target.closest('tr');
+                const id = row.dataset.id;
+                const name = row.children[0].textContent;
+                const quantity = row.children[1].textContent.replace(' Kg', '');
+                const price = row.children[2].textContent.replace('Rp ', '').replace('.', '');
+
+                // Mengisi form modal dengan data yang ada
+                editItemId.value = id;
+                editName.value = name;
+                editQuantity.value = quantity;
+                editPrice.value = price;
+
+                // Menampilkan modal
+                editModal.classList.remove('hidden');
+            });
+        });
+
+        // Menambahkan event listener pada tombol "Hapus"
+        document.querySelectorAll('.delete-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const row = e.target.closest('tr');
+                const itemName = row.children[0].textContent;
+                // Logika penghapusan, saat ini hanya menampilkan pesan
+                showMessageBox(`Apakah Anda yakin ingin menghapus ${itemName}?`);
+                // Implementasi nyata akan menghapus baris dari tabel dan database
+            });
+        });
+
+        // Menambahkan event listener untuk tombol "Tambah Stok Baru"
+        document.getElementById('add-new-stock-btn').addEventListener('click', () => {
+            showMessageBox("Fungsionalitas 'Tambah Stok Baru' akan mengarahkan ke halaman form penambahan stok atau menampilkan modal baru.");
+        });
+
+        // Event listener untuk submit form edit
+        editForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Logika untuk menyimpan perubahan
+            const id = editItemId.value;
+            const name = editName.value;
+            const quantity = editQuantity.value;
+            const price = editPrice.value;
+
+            showMessageBox(`Perubahan untuk item ID ${id} (${name}) berhasil disimpan.`);
+            editModal.classList.add('hidden');
+            // Implementasi nyata akan memperbarui data di tabel dan database
+        });
+
+        // Event listener untuk tombol "Batal" pada modal edit
+        cancelEditBtn.addEventListener('click', () => {
+            editModal.classList.add('hidden');
+        });
+        
+        // Event listener untuk tombol "OK" pada custom message box
+        closeMessageBtn.addEventListener('click', () => {
+            messageBox.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAYURAN SAYA - Dashboard</title>
+  <!-- Font Inter from Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-green-700">TOKO SRI</h1>
+      <div class="flex items-center space-x-4">
+        <a href="#Dashboard.html" class="text-gray-600 hover:text-green-800">Dashboard</a>
+        <a href="#Stok.html" class="text-gray-600 hover:text-green-800">Kelola Stok</a>
+        <a href="#Laporan.html" class="text-green-600 font-medium hover:text-green-800">Laporan</a>
+        <a href="#" class="text-red-500 hover:text-red-700">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow p-8">
+    <div class="container mx-auto">
+      <div id="dashboard-view">
+        <h2 class="text-3xl font-semibold text-gray-800 mb-6">Dashboard</h2>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white p-6 rounded-2xl shadow-lg border border-green-200">
+            <p class="text-sm font-medium text-gray-500">Total Stok Saat Ini</p>
+            <h3 class="mt-1 text-3xl font-bold text-green-600">5,120 Kg</h3>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-lg border border-green-200">
+            <p class="text-sm font-medium text-gray-500">Stok Masuk Minggu Ini</p>
+            <h3 class="mt-1 text-3xl font-bold text-green-600">+850 Kg</h3>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-lg border border-green-200">
+            <p class="text-sm font-medium text-gray-500">Stok Keluar Minggu Ini</p>
+            <h3 class="mt-1 text-3xl font-bold text-red-600">-620 Kg</h3>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 mb-8">
+          <button id="add-stock-btn" class="flex-1 bg-green-500 text-white py-3 px-6 rounded-full font-semibold shadow-md hover:bg-green-600 transition-colors">
+            Catat Stok Masuk
+          </button>
+          <button id="out-stock-btn" class="flex-1 bg-red-500 text-white py-3 px-6 rounded-full font-semibold shadow-md hover:bg-red-600 transition-colors">
+            Catat Stok Keluar
+          </button>
+        </div>
+
+        <!-- Example table for stock list -->
+        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+          <h3 class="text-xl font-semibold text-gray-800 mb-4">Daftar Stok</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sayuran</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah (Kg)</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Harga Beli/Kg</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Bawang Merah</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">200</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 12.000</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Sawi Hijau</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">150</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 5.000</td>
+                </tr>
+                <!-- Add more rows here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden forms for demonstration -->
+      <div id="add-stock-view" class="hidden">
+        <h2 class="text-3xl font-semibold text-gray-800 mb-6">Catat Stok Masuk</h2>
+        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 max-w-lg mx-auto">
+          <form id="add-stock-form">
+            <div class="mb-4">
+              <label for="vegetable-name-in" class="block text-gray-700 font-bold mb-2">Nama Sayuran</label>
+              <input type="text" id="vegetable-name-in" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="mb-4">
+              <label for="quantity-in" class="block text-gray-700 font-bold mb-2">Jumlah (Kg)</label>
+              <input type="number" id="quantity-in" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="mb-6">
+              <label for="price-in" class="block text-gray-700 font-bold mb-2">Harga Beli/Kg (Rp)</label>
+              <input type="number" id="price-in" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="flex items-center justify-between">
+              <button type="submit" class="bg-green-500 text-white font-bold py-3 px-6 rounded-full focus:outline-none focus:shadow-outline hover:bg-green-600 transition-colors">
+                Simpan Stok
+              </button>
+              <button type="button" id="back-from-add" class="bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-full focus:outline-none focus:shadow-outline hover:bg-gray-400 transition-colors">
+                Kembali
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="out-stock-view" class="hidden">
+        <h2 class="text-3xl font-semibold text-gray-800 mb-6">Catat Stok Keluar</h2>
+        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 max-w-lg mx-auto">
+          <form id="out-stock-form">
+            <div class="mb-4">
+              <label for="vegetable-name-out" class="block text-gray-700 font-bold mb-2">Nama Sayuran</label>
+              <input type="text" id="vegetable-name-out" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="mb-4">
+              <label for="quantity-out" class="block text-gray-700 font-bold mb-2">Jumlah (Kg)</label>
+              <input type="number" id="quantity-out" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="mb-6">
+              <label for="price-out" class="block text-gray-700 font-bold mb-2">Harga Jual/Kg (Rp)</label>
+              <input type="number" id="price-out" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="flex items-center justify-between">
+              <button type="submit" class="bg-red-500 text-white font-bold py-3 px-6 rounded-full focus:outline-none focus:shadow-outline hover:bg-red-600 transition-colors">
+                Catat Penjualan
+              </button>
+              <button type="button" id="back-from-out" class="bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-full focus:outline-none focus:shadow-outline hover:bg-gray-400 transition-colors">
+                Kembali
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Custom Alert Message Box -->
+      <div id="message-box" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-sm text-center">
+          <p id="message-text" class="text-lg text-gray-800 mb-4"></p>
+          <button id="close-message-btn" class="bg-green-500 text-white font-bold py-2 px-4 rounded-full hover:bg-green-600 transition-colors">OK</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 p-4 text-center text-gray-500 text-sm">
+    <p>Proyek Ujian Remidi UI/UX &copy; 2024</p>
+  </footer>
+
+  <script>
+    // Get all the necessary DOM elements
+    const dashboardView = document.getElementById('dashboard-view');
+    const addStockView = document.getElementById('add-stock-view');
+    const outStockView = document.getElementById('out-stock-view');
+    const addStockBtn = document.getElementById('add-stock-btn');
+    const outStockBtn = document.getElementById('out-stock-btn');
+    const addStockForm = document.getElementById('add-stock-form');
+    const outStockForm = document.getElementById('out-stock-form');
+    const backFromAddBtn = document.getElementById('back-from-add');
+    const backFromOutBtn = document.getElementById('back-from-out');
+    const messageBox = document.getElementById('message-box');
+    const messageText = document.getElementById('message-text');
+    const closeMessageBtn = document.getElementById('close-message-btn');
+    // Function to show a custom message box
+    function showMessageBox(message) {
+      messageText.textContent = message;
+      messageBox.classList.remove('hidden');
+    }
+    // Event listener for opening the add stock form
+    addStockBtn.addEventListener('click', () => {
+      dashboardView.classList.add('hidden');
+      outStockView.classList.add('hidden');
+      addStockView.classList.remove('hidden');
+    });
+    // Event listener for opening the out stock form
+    outStockBtn.addEventListener('click', () => {
+      dashboardView.classList.add('hidden');
+      addStockView.classList.add('hidden');
+      outStockView.classList.remove('hidden');
+    });
+    // Event listener for submitting the add stock form
+    addStockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const vegetableName = document.getElementById('vegetable-name-in').value;
+      const quantity = document.getElementById('quantity-in').value;
+      const price = document.getElementById('price-in').value;
+      showMessageBox(`Stok masuk untuk ${vegetableName} sejumlah ${quantity} Kg berhasil dicatat!`);
+      addStockForm.reset();
+    });
+    // Event listener for submitting the out stock form
+    outStockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const vegetableName = document.getElementById('vegetable-name-out').value;
+      const quantity = document.getElementById('quantity-out').value;
+      const price = document.getElementById('price-out').value;
+      showMessageBox(`Penjualan untuk ${vegetableName} sejumlah ${quantity} Kg berhasil dicatat!`);
+      outStockForm.reset();
+    });
+    // Event listener to go back to the dashboard from the add stock form
+    backFromAddBtn.addEventListener('click', () => {
+      addStockView.classList.add('hidden');
+      dashboardView.classList.remove('hidden');
+    });
+    // Event listener to go back to the dashboard from the out stock form
+    backFromOutBtn.addEventListener('click', () => {
+      outStockView.classList.add('hidden');
+      dashboardView.classList.remove('hidden');
+    });
+    // Event listener to close the custom message box
+    closeMessageBtn.addEventListener('click', () => {
+      messageBox.classList.add('hidden');
+    });
+  </script>
+</body>
+
+</html>

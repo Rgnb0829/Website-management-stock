@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAYURAN SAYA - Laporan</title>
+    <!-- Memuat font Inter dari Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <!-- Memuat Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Navbar (konsisten dengan halaman dashboard dan kelola stok) -->
+    <nav class="bg-white shadow-md p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-green-700">SAYURAN SAYA</h1>
+            <div class="flex items-center space-x-4">
+                <a href="#Dashboard.html" class="text-gray-600 hover:text-green-800">Dashboard</a>
+                <a href="#Stok.html" class="text-gray-600 hover:text-green-800">Kelola Stok</a>
+                <a href="#Laporan.html" class="text-green-600 font-medium hover:text-green-800">Laporan</a>
+                <a href="#" class="text-red-500 hover:text-red-700">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow p-8">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-semibold text-gray-800 mb-6">Laporan Stok</h2>
+            
+            <!-- Filter Laporan -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200 mb-6 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
+                <div class="w-full md:w-auto">
+                    <label for="report-period" class="font-medium text-gray-700 mr-2">Periode Laporan:</label>
+                    <select id="report-period" class="rounded-xl border border-gray-300 p-2 focus:ring-green-500 focus:border-green-500">
+                        <option value="hari-ini">Hari Ini</option>
+                        <option value="minggu-ini" selected>Minggu Ini</option>
+                        <option value="bulan-ini">Bulan Ini</option>
+                        <option value="kustom">Periode Kustom</option>
+                    </select>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button class="bg-green-500 text-white py-2 px-4 rounded-full font-semibold hover:bg-green-600 transition-colors">
+                        Tampilkan Laporan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bagian Laporan Stok Masuk -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200 mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Laporan Stok Masuk</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Sayuran</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah (Kg)</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Harga Beli/Kg</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Data contoh -->
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">22/08/2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Bayam</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">50</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 4.000</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">21/08/2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Wortel</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">100</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 7.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bagian Laporan Stok Keluar -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Laporan Stok Keluar</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Sayuran</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah (Kg)</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Harga Jual/Kg</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pembeli</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Data contoh -->
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">22/08/2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Bayam</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">30</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 5.500</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Toko "Segar Selalu"</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">21/08/2024</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Wortel</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">80</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp 9.000</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Pasar Induk</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 p-4 text-center text-gray-500 text-sm">
+        <p>Proyek Ujian Remidi UI/UX &copy; 2024</p>
+    </footer>
+</body>
+</html>
